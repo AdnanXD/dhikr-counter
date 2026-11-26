@@ -374,9 +374,9 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
 <body>
 <section class="vh" aria-label="About Dhikr Counter">
 <h1>Dhikr Counter: free tasbih and zikr counter</h1>
-<p>Dhikr Counter is a free tasbih and zikr counter for your phone. It has no ads, no accounts and no tracking, your count stays on your device, and it works offline. It includes nine dhikr presets from Sahih al-Bukhari and Sahih Muslim.</p>
+<p>Dhikr Counter is a free tasbih and zikr counter for your phone. It has no ads, no accounts and no tracking, your count stays on your device, and it works offline. It includes ten dhikr presets from Sahih al-Bukhari and Sahih Muslim.</p>
 <h2>The nine dhikr</h2>
-<ul><li>SubḥānAllāhi wa biḥamdih (Sahih al-Bukhari 6405, Sahih Muslim 2691)</li><li>Istighfār (Sahih al-Bukhari 6307, Sahih Muslim 2702)</li><li>Tasbīḥ after Ṣalāh (Sahih Muslim 597)</li><li>Tahlīl (Sahih al-Bukhari 3293 & 6404, Sahih Muslim 2691 & 2693)</li><li>Two words heavy on the Scale (Sahih al-Bukhari 6682, Sahih Muslim 2694)</li><li>Ṣalawāt upon the Prophet ﷺ (Sahih Muslim 408)</li><li>Lā ḥawla wa lā quwwata illā billāh (Sahih al-Bukhari 6384, Sahih Muslim 2704)</li><li>The four most beloved words (Sahih Muslim 2137 & 2695)</li><li>Morning tasbīḥ of Juwayriyah (Sahih Muslim 2726)</li></ul>
+<ul><li>SubḥānAllāhi wa biḥamdih (Sahih al-Bukhari 6405, Sahih Muslim 2691)</li><li>Astaghfirullāh (Sahih Muslim 591)</li><li>Astaghfirullāha wa atūbu ilayh (Sahih al-Bukhari 6307, Sahih Muslim 2702)</li><li>Tasbīḥ after Ṣalāh (Sahih Muslim 597)</li><li>Tahlīl (Sahih al-Bukhari 3293 & 6404, Sahih Muslim 2691 & 2693)</li><li>Two words heavy on the Scale (Sahih al-Bukhari 6682, Sahih Muslim 2694)</li><li>Ṣalawāt upon the Prophet ﷺ (Sahih Muslim 408)</li><li>Lā ḥawla wa lā quwwata illā billāh (Sahih al-Bukhari 6384, Sahih Muslim 2704)</li><li>The four most beloved words (Sahih Muslim 2137 & 2695)</li><li>Morning tasbīḥ of Juwayriyah (Sahih Muslim 2726)</li></ul>
 </section>
 <main class="screen len-s" id="screen">
   <div class="top" id="top">
@@ -470,7 +470,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
 </div>
 <button class="exit" id="exitFocus" type="button" aria-label="Exit focus mode">×</button>
 
-<noscript><p style="margin:0;padding:24px 16px;max-width:36rem;margin-inline:auto;color:#F6F0E1;font:17px/1.6 system-ui,sans-serif">Dhikr Counter needs JavaScript to run. Dhikr Counter is a free tasbih and zikr counter for your phone. It has no ads, no accounts and no tracking, your count stays on your device, and it works offline. It includes nine dhikr presets from Sahih al-Bukhari and Sahih Muslim.</p></noscript>
+<noscript><p style="margin:0;padding:24px 16px;max-width:36rem;margin-inline:auto;color:#F6F0E1;font:17px/1.6 system-ui,sans-serif">Dhikr Counter needs JavaScript to run. Dhikr Counter is a free tasbih and zikr counter for your phone. It has no ads, no accounts and no tracking, your count stays on your device, and it works offline. It includes ten dhikr presets from Sahih al-Bukhari and Sahih Muslim.</p></noscript>
 <script>
 (function () {
   var MAXT = 100000, GAP_CAP = 60000;
@@ -505,8 +505,22 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
       rem: ['Pause your heart: He is free of every flaw.', 'Think of one blessing today. It is from Him: wa biḥamdih.', 'Whatever worries you, He is above all weakness. Hand it to Him.']
     },
     {
-      id: 'istighfar', name: 'Istighfār',
-      reflect: 'O Allah, I have fallen short. Cover my faults — I am turning back to You.',
+      id: 'astaghfirullah', name: 'Astaghfirullāh',
+      reflect: 'O Allah, forgive me for the wrong I have done.',
+      ar: 'أَسْتَغْفِرُ اللَّهَ', tr: 'Astaghfirullāh',
+      flow: [['أَسْتَغْفِرُ', 'I seek forgiveness'], ['اللَّهَ', 'from Allah']],
+      meaning: 'I seek forgiveness from Allah.', easy: 'Forgive me, Allah.',
+      expl: [['Astaghfiru:', ' “I seek forgiveness”: asking Allah to cover the sin and protect you from its consequences.'],
+             ['Allāh:', ' asked of Allah alone, for none forgives sins except Him.']],
+      virtue: 'When the Prophet ﷺ finished his prayer, he would seek forgiveness three times, saying “Astaghfirullāh”. And Allah says: “Ask forgiveness of your Lord; indeed, He is ever Forgiving.”',
+      source: 'Sahih Muslim 591; Qur\'an 71:10',
+      note: 'No fixed number. 70 and 100 follow the Prophet’s ﷺ habit of frequent istighfār (Bukhari 6307, Muslim 2702); larger counts are personal goals.',
+      targets: [70, 100, 500, 1000, 3000, 5000, 10000], def: 100, rec: '70 · 100',
+      rem: ['Bring to mind one thing you\'re asking forgiveness for.', 'Allah loves those who turn back to Him.', 'Resolve quietly not to return to it.']
+    },
+    {
+      id: 'istighfar', name: 'Astaghfirullāha wa atūbu ilayh',
+      reflect: 'O Allah, forgive me for my past shortcomings. I regret them, and I turn back to You, intending to live in a manner that pleases You.',
       ar: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', tr: 'Astaghfirullāha wa atūbu ilayh',
       flow: [['أَسْتَغْفِرُ', 'I seek forgiveness'], ['اللَّهَ', 'of Allah'], ['وَأَتُوبُ', 'and I repent'], ['إِلَيْهِ', 'to Him']],
       meaning: 'I seek Allah\'s forgiveness and I turn to Him in repentance.', easy: 'Forgive me, Allah — I\'m coming back to You.',
@@ -805,7 +819,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     ul.appendChild(el('li', 'note', 'Vibration works on most Android browsers; iPhone browsers don\'t support it.'));
     sheet.appendChild(ul);
     sheet.appendChild(el('p', 'fine', 'Works offline · No account · No tracking · Your count stays on this device.'));
-    sheet.appendChild(el('p', 'fine', 'All presets are from Sahih al-Bukhari and Sahih Muslim.'));
+    sheet.appendChild(el('p', 'fine', 'All presets are from Sahih al-Bukhari and Sahih Muslim, with one verse of the Qur\'an.'));
     var pv = el('p', 'fine'); var pa = el('a', null, 'Privacy'); pa.href = '/privacy.html'; pv.appendChild(pa); sheet.appendChild(pv);
   }
 
