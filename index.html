@@ -488,12 +488,12 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
   var TAHLIL_TR = 'Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, wa huwa ʿalā kulli shayʾin qadīr';
   var TAHLIL_EN = 'None has the right to be worshipped but Allah alone, with no partner. His is the dominion and His is the praise, and He has power over all things.';
 
-  var TAHLIL_REFLECT = 'Only Allah deserves my worship. Everything is His, and nothing is beyond His power.';
+  var TAHLIL_REFLECT = 'O Allah, You alone deserve my worship. Everything belongs to You, all praise is Yours, and nothing is beyond Your power.';
 
   var PRESETS = [
     {
       id: 'tasbih-hamd', name: 'SubḥānAllāhi wa biḥamdih',
-      reflect: 'My Lord is perfect, free of every flaw — and for every good in my life, I praise Him.',
+      reflect: 'O Allah, You are perfect and free of every flaw, and I praise You for every good in my life.',
       ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', tr: 'SubḥānAllāhi wa biḥamdih',
       flow: [['سُبْحَانَ', 'Glory be'], ['اللَّهِ', 'to Allah'], ['وَبِحَمْدِهِ', 'and with His praise']],
       meaning: 'Glory be to Allah, and praise be to Him.', easy: 'Allah is perfect, and I praise Him.',
@@ -536,9 +536,9 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
       id: 'after-salah', name: 'Tasbīḥ after Ṣalāh', seq: true,
       pick: 'سُبْحَانَ اللَّهِ · الْحَمْدُ لِلَّهِ · اللَّهُ أَكْبَرُ',
       phases: [
-        { ar: 'سُبْحَانَ اللَّهِ', tr: 'SubḥānAllāh', en: 'Glory be to Allah', n: 33, short: 'SubḥānAllāh', reflect: 'He is perfect, far above every flaw.', flow: [['سُبْحَانَ اللَّهِ', 'Glory be to Allah']] },
-        { ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alḥamdulillāh', en: 'All praise is for Allah', n: 33, short: 'Alḥamdulillāh', reflect: 'Every blessing is from Him; all thanks belongs to Him.', flow: [['الْحَمْدُ لِلَّهِ', 'All praise is for Allah']] },
-        { ar: 'اللَّهُ أَكْبَرُ', tr: 'Allāhu Akbar', en: 'Allah is the Greatest', n: 33, short: 'Allāhu Akbar', reflect: 'He is greater than anything in my heart or my life.', flow: [['اللَّهُ أَكْبَرُ', 'Allah is the Greatest']] },
+        { ar: 'سُبْحَانَ اللَّهِ', tr: 'SubḥānAllāh', en: 'Glory be to Allah', n: 33, short: 'SubḥānAllāh', reflect: 'O Allah, You are perfect, far above every flaw and weakness.', flow: [['سُبْحَانَ اللَّهِ', 'Glory be to Allah']] },
+        { ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alḥamdulillāh', en: 'All praise is for Allah', n: 33, short: 'Alḥamdulillāh', reflect: 'O Allah, every blessing I have is from You, and all thanks belongs to You.', flow: [['الْحَمْدُ لِلَّهِ', 'All praise is for Allah']] },
+        { ar: 'اللَّهُ أَكْبَرُ', tr: 'Allāhu Akbar', en: 'Allah is the Greatest', n: 33, short: 'Allāhu Akbar', reflect: 'O Allah, You are greater than everything in my heart and in my life.', flow: [['اللَّهُ أَكْبَرُ', 'Allah is the Greatest']] },
         { ar: TAHLIL_AR, tr: TAHLIL_TR, en: TAHLIL_EN, n: 1, short: 'Lā ilāha illallāhu', reflect: TAHLIL_REFLECT, flow: TAHLIL_FLOW }
       ],
       expl: [],
@@ -560,7 +560,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     },
     {
       id: 'two-words', name: 'Two words heavy on the Scale',
-      reflect: 'Perfect and praised is my Lord — perfect and Magnificent beyond measure.',
+      reflect: 'O Allah, You are perfect and worthy of all praise, and Your greatness has no limit.',
       ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', tr: 'SubḥānAllāhi wa biḥamdihī, SubḥānAllāhil-ʿAẓīm',
       flow: [['سُبْحَانَ اللَّهِ', 'Glory be to Allah'], ['وَبِحَمْدِهِ', 'and with His praise'], ['سُبْحَانَ اللَّهِ الْعَظِيمِ', 'Glory be to Allah, the Magnificent']],
       meaning: 'Glory be to Allah and with His praise; glory be to Allah, the Magnificent.', easy: 'Allah is perfect and praised. Allah is perfect and Magnificent.',
@@ -572,7 +572,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     },
     {
       id: 'salawat', name: 'Ṣalawāt upon the Prophet ﷺ',
-      reflect: 'O Allah, raise the honour of Your Prophet ﷺ and his family, and send Your mercy upon them.',
+      reflect: 'O Allah, honour and bless Your Prophet Muhammad ﷺ and his family, and raise his rank.',
       ar: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ', tr: 'Allāhumma ṣalli ʿalā Muḥammadin wa ʿalā āli Muḥammad',
       flow: [['اللَّهُمَّ', 'O Allah'], ['صَلِّ', 'send blessings'], ['عَلَىٰ مُحَمَّدٍ', 'upon Muhammad'], ['وَعَلَىٰ آلِ مُحَمَّدٍ', 'and upon the family of Muhammad']],
       meaning: 'O Allah, send blessings upon Muhammad and upon the family of Muhammad.', easy: 'O Allah, honour and bless the Prophet and his family.',
@@ -584,7 +584,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     },
     {
       id: 'hawqala', name: 'Lā ḥawla wa lā quwwata illā billāh',
-      reflect: 'I have no strength of my own — every ability I have comes only from Allah.',
+      reflect: 'O Allah, I have no strength of my own. Every ability I have comes from You, so I rely on You.',
       ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', tr: 'Lā ḥawla wa lā quwwata illā billāh',
       flow: [['لَا حَوْلَ', 'There is no power'], ['وَلَا قُوَّةَ', 'and no strength'], ['إِلَّا بِاللَّهِ', 'except with Allah']],
       meaning: 'There is no power and no strength except with Allah.', easy: 'I can\'t do it without Allah. With Him, I can.',
@@ -596,7 +596,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     },
     {
       id: 'four-words', name: 'The four most beloved words',
-      reflect: 'He is perfect, He is praised, He alone is God, and He is greater than all.',
+      reflect: 'O Allah, You are perfect, all praise is Yours, You alone are worthy of worship, and You are greater than all.',
       ar: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ',
       tr: 'SubḥānAllāh, walḥamdulillāh, wa lā ilāha illallāh, wallāhu akbar',
       flow: [['سُبْحَانَ اللَّهِ', 'Glory be to Allah'], ['وَالْحَمْدُ لِلَّهِ', 'all praise is for Allah'], ['وَلَا إِلَٰهَ إِلَّا اللَّهُ', 'none is worthy of worship but Allah'], ['وَاللَّهُ أَكْبَرُ', 'and Allah is the Greatest']],
@@ -610,7 +610,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     },
     {
       id: 'juwayriyah', name: 'Morning tasbīḥ of Juwayriyah',
-      reflect: 'Endless glory and praise — as countless as His creation, as heavy as His Throne, as vast as His words.',
+      reflect: 'O Allah, I glorify and praise You as much as Your creation, as much as pleases You, as heavy as Your Throne, and as endless as Your words.',
       ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',
       tr: 'SubḥānAllāhi wa biḥamdihī, ʿadada khalqihī, wa riḍā nafsihī, wa zinata ʿarshihī, wa midāda kalimātih',
       flow: [['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'Glory and praise be to Allah'], ['عَدَدَ خَلْقِهِ', 'as many as His creation'], ['وَرِضَا نَفْسِهِ', 'as much as pleases Him'], ['وَزِنَةَ عَرْشِهِ', 'the weight of His Throne'], ['وَمِدَادَ كَلِمَاتِهِ', 'the ink of His words']],
