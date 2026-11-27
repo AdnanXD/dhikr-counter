@@ -32,7 +32,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dhikr Counter", "url": "https://dhikr-counter-gamma.vercel.app/", "description": "Free tasbeeh and dhikr counter with authentic dhikr from Bukhari & Muslim. No ads, no tracking, and it works offline. Install it on your phone.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "inLanguage": "en"}</script>
 <style>
 /* Dhikr Counter v5: readability pass. Layout: one calm column that never scrolls. Header (-1, Reset | Meaning, Settings) / preset name (the milestone pill takes its place for 3s) /
-   Arabic as wrapping word chunks over their gloss / reminder slot / stage = tap zone: ring with count, phase dots, transliteration and meanings / footer: Focus.
+   Arabic as one phrase / reminder slot / stage = tap zone: ring with count, phase dots, transliteration and meanings / footer: Focus.
    Type: Noto Naskh Arabic for the dhikr, Inter for everything else, both embedded. Hierarchy: Arabic, count, transliteration, meaning, the rest.
    Focus mode fades everything except Arabic + gloss, ring + count and one quiet line. A small fit routine shrinks ring and text for long presets so nothing scrolls. No external requests. */
 @font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 500; font-display: swap;
@@ -121,6 +121,7 @@ body {
   -webkit-touch-callout: none;
   --ar-size: clamp(2.7rem, 13vw, 3.9rem);
 }
+.screen { --en: 17px; --trs: 18px; }
 .screen.len-m { --ar-size: clamp(2.1rem, 10vw, 3rem); }
 .screen.len-l { --ar-size: clamp(1.75rem, 7.8vw, 2.4rem); }
 .screen.len-xl { --ar-size: clamp(1.55rem, 7vw, 2.1rem); }
@@ -159,35 +160,26 @@ button:disabled { cursor: default; }
 }
 .pill.on { opacity: 1; }
 
-/* Arabic as wrapping chunks, each over its gloss. No letter-spacing anywhere, it breaks Arabic joining. */
+/* Arabic as one normal phrase. No letter-spacing anywhere, it breaks Arabic joining. */
 .phrase { flex: none; display: flex; flex-direction: column; align-items: center; }
 .ar {
-  display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start;
-  column-gap: clamp(0.4rem, 3vw, 1rem); row-gap: 0; direction: rtl; margin: 0; padding-top: 0.1em; width: 100%;
-  transition: opacity 450ms ease; letter-spacing: 0;
+  margin: 0; width: 100%; direction: rtl; text-align: center; text-wrap: balance; padding-top: 0.1em; letter-spacing: 0;
+  font-family: var(--font-ar); font-weight: 500; color: var(--fg); line-height: 1.9;
+  font-size: max(1.5rem, calc(var(--ar-size) * var(--ars, 1)));
+  transition: opacity 450ms ease;
 }
-.w { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.w .a {
-  font-family: var(--font-ar); font-weight: 500; color: var(--fg); letter-spacing: 0;
-  font-size: max(1.5rem, calc(var(--ar-size) * var(--ars, 1))); line-height: 2; white-space: nowrap;
-}
-.w .g {
-  direction: ltr; font-family: var(--font-ui); font-size: 0.9375rem; line-height: 1.25; font-weight: 400;
-  color: var(--muted); width: 0; min-width: 100%; max-width: none; overflow-wrap: break-word; text-align: center; margin-top: -0.5rem;
-}
-.len-l .w .g, .len-xl .w .g { font-size: 0.875rem; margin-top: -0.45rem; }
-.len-s .ar, .len-m .ar { column-gap: clamp(0.3rem, 2.2vw, 0.8rem); }
-
+/* focus-only transliteration (the counting screen shows it in the lower block) */
+.ftr { display: none; margin: 2px 0 0; max-width: 34ch; text-align: center; font-size: var(--trs, 18px); line-height: 1.4; color: var(--gold-text); }
+body.focus .ftr { display: block; }
+body.focus .screen:has(.stage.finished) .ftr { display: none; }
 /* reminder slot (also holds the quiet meaning line in focus mode) */
 .slot { flex: none; display: grid; place-items: center; min-height: 2.9em; margin-top: 4px; text-align: center; pointer-events: none; }
 .slot > * { grid-area: 1 / 1; margin: 0; }
 .reminder { max-width: 30ch; font-size: 1.0625rem; line-height: 1.4; color: var(--gold-text); opacity: 0; transition: opacity 700ms ease; }
 .reminder.on { opacity: 1; }
-.focusline { max-width: 34ch; font-size: 1rem; line-height: 1.4; color: var(--muted); opacity: 0; transition: opacity 700ms ease; }
-body.focus .focusline { opacity: 1; }
+.focusline { display: none; max-width: 34ch; font-size: var(--en, 17px); line-height: 1.4; color: var(--fg-soft); opacity: 0; transition: opacity 700ms ease; }
+body.focus .focusline { display: block; opacity: 1; }
 body.focus .slot.rem .focusline { opacity: 0; }
-body.focus .len-l .focusline, body.focus .len-xl .focusline { display: none; }
-
 /* stage: the whole area is the tap zone */
 .stage { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
 .tap {
@@ -217,12 +209,13 @@ body.focus .len-l .focusline, body.focus .len-xl .focusline { display: none; }
 .tap-hint { position: absolute; bottom: 2px; left: 0; right: 0; text-align: center; font-size: 0.875rem; line-height: 1.3; color: var(--quiet); pointer-events: none; transition: opacity var(--ease); }
 
 /* transliteration + meanings: transliteration first, then the meaning */
-.lower { flex: none; max-height: 300px; overflow: hidden; text-align: center; pointer-events: none; display: flex; flex-direction: column; gap: 4px; align-items: center; transition: opacity var(--ease), max-height 600ms ease, visibility 0s; }
-.translit { margin: 0; max-width: 34ch; font-size: 1.125rem; line-height: 1.45; font-weight: 400; color: var(--gold-text); }
-.meaning { margin: 0; max-width: 38ch; font-size: 1.0625rem; line-height: 1.5; color: var(--fg-soft); }
-.easy { margin: 0; max-width: 38ch; font-size: 1.0625rem; line-height: 1.5; color: var(--muted); }
-.easy:empty, .meaning:empty { display: none; }
-.screen.lite1 .easy, .screen.lite2 .easy, .screen.lite2 .meaning { display: none; }
+.lower { flex: none; max-height: 600px; overflow: hidden; text-align: center; pointer-events: none; display: flex; flex-direction: column; gap: 4px; align-items: center; transition: opacity var(--ease), max-height 600ms ease, visibility 0s; }
+.translit { margin: 0; max-width: 34ch; font-size: var(--trs, 18px); line-height: 1.4; font-weight: 400; color: var(--gold-text); }
+.meaning { margin: 0; max-width: 38ch; font-size: var(--en, 17px); line-height: 1.45; color: var(--fg-soft); }
+.essence { margin: 0; max-width: 38ch; font-size: var(--en, 17px); line-height: 1.45; color: var(--muted); }
+.essence::before { content: ""; display: block; width: 26px; height: 1px; margin: 4px auto 6px; background: var(--gold-dim); }
+.essence:empty, .meaning:empty { display: none; }
+.screen.ess-off .essence { display: none; }
 .stage.finished .lower, .stage.finished .dots { max-height: 0; opacity: 0; visibility: hidden; height: 0; }
 
 /* completion */
@@ -238,7 +231,6 @@ body.focus .len-l .focusline, body.focus .len-xl .focusline { display: none; }
 .stage.finished .display { width: calc(min(56vmin, 30dvh, 240px) * var(--rs, 1)); }
 
 .screen:has(.stage.finished) .slot { display: none; }
-.screen.len-l:has(.stage.finished) .w .g, .screen.len-xl:has(.stage.finished) .w .g { display: none; }
 
 /* footer: Focus */
 .foot { flex: none; display: flex; justify-content: center; align-items: center; max-height: 64px; overflow: hidden; transition: opacity var(--ease), max-height 600ms ease; }
@@ -281,24 +273,7 @@ body.focus .len-l .focusline, body.focus .len-xl .focusline { display: none; }
 .row[aria-checked="true"] .sw::after { transform: translateX(22px); }
 .row:disabled .sw { opacity: 0.5; }
 
-/* v6: "Under the Arabic" = word by word (glosses) or one reflective line */
-.rline { display: none; margin: -0.35rem auto 0; max-width: 30ch; padding: 0 4px; text-align: center; font-family: var(--font-ui);
-  font-size: calc(var(--rl, 1.1875) * 1rem); line-height: 1.5; font-weight: 400; color: var(--fg-soft); text-wrap: balance; }
-.screen.mode-r .rline { display: block; }
-.screen.mode-r .w .g { display: none; }
-.screen.mode-r .easy.dup { display: none; }
-.under { border: 0; margin: 0 0 4px; padding: 0 0 14px; border-bottom: 1px solid var(--line); min-width: 0; }
-.under legend { padding: 0; margin: 0 0 10px; color: var(--muted); font-size: 1rem; font-weight: 600; }
-.opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--edge);
-  border-radius: 14px; color: var(--fg-soft); font-size: 1.0625rem; cursor: pointer; transition: border-color var(--ease), background var(--ease); }
-.opt + .opt { margin-top: 8px; }
-.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.opt .rd { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; }
-.opt .rd::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-text); transform: scale(0); transition: transform 200ms ease; }
-.opt:has(input:checked) { border-color: var(--gold); background: var(--gold-wash); color: var(--fg); font-weight: 600; }
-.opt:has(input:checked) .rd { border-color: var(--gold-text); }
-.opt:has(input:checked) .rd::after { transform: scale(1); }
-.opt:has(input:focus-visible) { outline: 3px solid var(--gold-text); outline-offset: 2px; }
+.row .lbl small { display: block; margin-top: 2px; font-size: 0.9375rem; line-height: 1.35; color: var(--quiet); }
 .sheet .reflect { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .sheet .reflect .rh { margin: 0 0 6px; font-size: 1rem; line-height: 1.4; font-weight: 600; color: var(--gold-text); }
 .sheet .reflect .rt { margin: 0; font-size: 1.25rem; line-height: 1.55; color: var(--fg); }
@@ -363,7 +338,6 @@ body.focus .screen { justify-content: center; gap: 10px; }
 body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
 
 @media (max-height: 640px) {
-  .easy { display: none; }
   .slot { min-height: 2.5em; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -396,8 +370,8 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
   </div>
 
   <section class="phrase" aria-label="Dhikr">
-    <div class="ar" id="ar" lang="ar" dir="rtl"></div>
-    <p class="rline" id="rline" lang="en"></p>
+    <p class="ar" id="ar" lang="ar" dir="rtl"></p>
+    <p class="ftr" id="ftr"></p>
     <div class="slot" id="slot">
       <p class="reminder" id="reminder" role="status" aria-live="polite"></p>
       <p class="focusline" id="focusline"></p>
@@ -420,7 +394,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     <div class="lower" id="lower">
       <p class="translit" id="translit"></p>
       <p class="meaning" id="meaning"></p>
-      <p class="easy" id="easy"></p>
+      <p class="essence" id="essence"></p>
     </div>
     <div class="tap-hint" id="hint">tap to count</div>
     <div class="done" id="done" hidden>
@@ -447,11 +421,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
         <p class="cerr" id="cerr" role="alert"></p>
       </form>
     </div>
-    <fieldset class="under" id="under">
-      <legend>Under the Arabic</legend>
-      <label class="opt"><input type="radio" name="under" value="w" id="underW"><span class="rd" aria-hidden="true"></span><span>Word by word</span></label>
-      <label class="opt"><input type="radio" name="under" value="r" id="underR"><span class="rd" aria-hidden="true"></span><span>Reflective meaning</span></label>
-    </fieldset>
+    <button class="row" id="essBtn" type="button" role="switch" aria-checked="true"><span class="lbl">Show 'In essence' meaning<small>A heartfelt line under the meaning</small></span><span class="sw" aria-hidden="true"></span></button>
     <button class="row" id="remindBtn" type="button" role="switch" aria-checked="true"><span class="lbl">Reflection reminders</span><span class="sw" aria-hidden="true"></span></button>
     <button class="row" id="timerBtn" type="button" role="switch" aria-checked="true"><span class="lbl">Session timer</span><span class="sw" aria-hidden="true"></span></button>
     <p class="lastline" id="lastLine" hidden></p>
@@ -632,9 +602,9 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
       lastLine = $('lastLine'), vibBtn = $('vibBtn'), vibLbl = $('vibLbl'), remindBtn = $('remindBtn'), timerBtn = $('timerBtn'),
       focusBtn = $('focusBtn'), exitBtn = $('exitFocus'), infoBtn = $('infoBtn'), sheet = $('sheet'), settingsBtn = $('settingsBtn'),
       settings = $('settings'), arEl = $('ar'), dots = $('dots'), translitEl = $('translit'), meaningEl = $('meaning'),
-      easyEl = $('easy'), focusline = $('focusline'), presetBtn = $('presetBtn'), presetName = $('presetName'),
+      essenceEl = $('essence'), ftrEl = $('ftr'), focusline = $('focusline'), presetBtn = $('presetBtn'), presetName = $('presetName'),
       picker = $('picker'), pkList = $('pkList'), chips = $('chips'), cform = $('cform'), cinput = $('cinput'), cerr = $('cerr'), tgt = $('tgt'),
-      rlineEl = $('rline'), underW = $('underW'), underR = $('underR');
+      essBtn = $('essBtn');
 
   var reduced = false;
   try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -679,7 +649,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     var fresh = !s || typeof s !== 'object';
     var migrated = false;
     if (fresh) {
-      s = { v: 4, sel: PRESETS[0].id, focus: false, remind: true, timerOn: true, vib: true, under: 'w', p: {} };
+      s = { v: 4, sel: PRESETS[0].id, focus: false, remind: true, timerOn: true, vib: true, ess: true, p: {} };
       // migrate v3 keys into preset 1
       var c = parseInt(lsGet('dhikr.count'), 10);
       var rawP = { count: c >= 0 && c <= 100 ? c : 0, target: 100 };
@@ -693,7 +663,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
       s.timerOn = lsGet('dhikr.timerOn') !== 'off';
       migrated = true;
     }
-    S = { v: 4, sel: byId[s.sel] ? s.sel : PRESETS[0].id, focus: !!s.focus, remind: s.remind !== false, timerOn: s.timerOn !== false, vib: s.vib !== false, under: s.under === 'r' ? 'r' : 'w', p: {} };
+    S = { v: 4, sel: byId[s.sel] ? s.sel : PRESETS[0].id, focus: !!s.focus, remind: s.remind !== false, timerOn: s.timerOn !== false, vib: s.vib !== false, ess: s.ess !== false, p: {} };
     PRESETS.forEach(function (pr) {
       var rp = s.p && s.p[pr.id];
       S.p[pr.id] = cleanP(pr, rp);
@@ -751,39 +721,19 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
   function view() {
     if (!cur.seq) return cur;
     var ph = cur.phases[P.phase];
-    return { ar: ph.ar, tr: ph.tr, flow: ph.flow, meaning: ph.en, easy: '', reflect: ph.reflect };
+    return { ar: ph.ar, tr: ph.tr, flow: ph.flow, meaning: ph.en, reflect: ph.reflect };
   }
   function bucket(n) { return n <= 30 ? 's' : n <= 48 ? 'm' : n <= 75 ? 'l' : 'xl'; }
   function buildPhrase() {
     var v = view();
-    arEl.textContent = '';
-    v.flow.forEach(function (c, i) {
-      var w = document.createElement('span'); w.className = 'w';
-      var a = document.createElement('span'); a.className = 'a'; a.textContent = c[0];
-      var g = document.createElement('span'); g.className = 'g'; g.textContent = c[1]; g.setAttribute('lang', 'en');
-      w.appendChild(a); w.appendChild(g); arEl.appendChild(w);
-      if (i < v.flow.length - 1) arEl.appendChild(document.createTextNode(' '));
-    });
+    arEl.textContent = v.ar;
     ['s', 'm', 'l', 'xl'].forEach(function (b) { screenEl.classList.toggle('len-' + b, b === bucket(v.ar.length)); });
-    translitEl.textContent = v.tr; meaningEl.textContent = v.meaning; easyEl.textContent = v.easy || '';
-    focusline.textContent = v.meaning;
-    rlineEl.textContent = v.reflect || '';
-    // with the reflective line on, never show (nearly) the same sentence twice on the counting screen
-    easyEl.classList.toggle('dup', similar(v.easy || '', v.reflect || ''));
-    applyUnder();
+    translitEl.textContent = v.tr; ftrEl.textContent = v.tr;
+    meaningEl.textContent = v.meaning;
+    essenceEl.textContent = v.reflect || '';
+    focusline.textContent = S.ess && v.reflect ? v.reflect : v.meaning;
+    screenEl.classList.toggle('ess-off', !S.ess);
     buildInfo();
-  }
-  function words(t) { return t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(function (x) { return x && x !== 'and'; }); }
-  function similar(a, b) {
-    var A = words(a), B = words(b); if (!A.length || !B.length) return false;
-    var u = {}, i = 0, n = 0; A.forEach(function (x) { u[x] = 1; }); B.forEach(function (x) { if (u[x] === 1) { u[x] = 2; i++; } else if (!u[x]) u[x] = 3; });
-    for (var k in u) n++;
-    return i / n >= 0.8;
-  }
-  function applyUnder() {
-    var r = S.under === 'r';
-    screenEl.classList.toggle('mode-r', r);
-    underW.checked = !r; underR.checked = r;
   }
   var phraseTimer = null;
   function renderPhrase(animate) {
@@ -908,17 +858,18 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
   }
 
   /* ---------- fit: shrink ring, then text, so a long preset never scrolls ---------- */
-  var STEPS = [
-    { rs: 1, ars: 1, lite: 0 }, { rs: 0.9, ars: 1, lite: 0 }, { rs: 0.9, ars: 1, lite: 1 },
-    { rs: 0.8, ars: 0.92, lite: 1 }, { rs: 0.8, ars: 0.92, lite: 2 }, { rs: 0.68, ars: 0.84, lite: 2 },
-    { rs: 0.56, ars: 0.76, lite: 2 }, { rs: 0.46, ars: 0.68, lite: 2 }, { rs: 0.4, ars: 0.6, lite: 2 }, { rs: 0.32, ars: 0.5, lite: 2 }
-  ];
+  // 1) English lines shrink first (meaning/reflect 17 -> 15px, transliteration 18 -> 14px), 2) then the Arabic (never below 24px), 3) then the ring
+  var EN = [[17, 18], [16, 16], [15, 15], [15, 14]];
+  var ARS = [0.94, 0.88, 0.82, 0.76, 0.7, 0.64];
+  var RS = [0.92, 0.84, 0.76, 0.68, 0.6, 0.52, 0.46, 0.4, 0.34];
   function overflows() {
     if (screenEl.scrollHeight > screenEl.clientHeight + 1 || screenEl.scrollWidth > screenEl.clientWidth + 1) return true;
     var st = stage.getBoundingClientRect();
     var kids = [display];
     if (!dots.hidden) kids.push(dots);
     if (!S.focus && !stage.classList.contains('finished')) kids.push($('lower'));
+    var tx = S.focus ? [arEl, ftrEl, focusline] : [arEl, translitEl, meaningEl, essenceEl];
+    for (var q = 0; q < tx.length; q++) if (tx[q].clientHeight && (tx[q].scrollHeight > tx[q].clientHeight + 1 || tx[q].scrollWidth > tx[q].clientWidth + 1)) return true;
     for (var i = 0; i < kids.length; i++) {
       var r = kids[i].getBoundingClientRect();
       if (r.height && (r.top < st.top - 1 || r.bottom > st.bottom + 1)) return true;
@@ -938,26 +889,20 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
     var h = hint.getBoundingClientRect(), lo = $('lower').getBoundingClientRect();
     if (lo.height && h.top < lo.bottom + 4) hint.style.visibility = 'hidden';
   }
+  function setFit(en, ars, rs) {
+    screenEl.style.setProperty('--en', en[0] + 'px'); screenEl.style.setProperty('--trs', en[1] + 'px');
+    screenEl.style.setProperty('--ars', ars); screenEl.style.setProperty('--rs', rs);
+  }
   function fit() {
     var i;
     if (!done.hidden) {
       var h = done.getBoundingClientRect().height;
       screenEl.style.setProperty('--done-h', Math.ceil(h + 6) + 'px');
     }
-    var RL = [1.1875, 1.125, 1.0625, 1, 0.9375], j;
-    screenEl.style.setProperty('--rl', RL[0]);
-    if (S.under === 'r') {
-      screenEl.style.setProperty('--rs', 1); screenEl.style.setProperty('--ars', 1);
-      screenEl.classList.remove('lite1'); screenEl.classList.remove('lite2');
-      for (j = 0; j < RL.length; j++) { screenEl.style.setProperty('--rl', RL[j]); if (!overflows()) break; }
-      if (j < RL.length) { hintFit(); return; }
-    }
-    for (i = 0; i < STEPS.length; i++) {
-      var s = STEPS[i];
-      screenEl.style.setProperty('--rs', s.rs); screenEl.style.setProperty('--ars', s.ars);
-      screenEl.classList.toggle('lite1', s.lite === 1); screenEl.classList.toggle('lite2', s.lite === 2);
-      if (!overflows()) break;
-    }
+    var last = EN[EN.length - 1];
+    for (i = 0; i < EN.length; i++) { setFit(EN[i], 1, 1); if (!overflows()) { hintFit(); return; } }
+    for (i = 0; i < ARS.length; i++) { setFit(last, ARS[i], 1); if (!overflows()) { hintFit(); return; } }
+    for (i = 0; i < RS.length; i++) { setFit(last, ARS[ARS.length - 1], RS[i]); if (!overflows()) break; }
     hintFit();
   }
   var fitTimers = [];
@@ -1109,6 +1054,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
   function renderSwitches() {
     remindBtn.setAttribute('aria-checked', S.remind ? 'true' : 'false');
     timerBtn.setAttribute('aria-checked', S.timerOn ? 'true' : 'false');
+    essBtn.setAttribute('aria-checked', S.ess ? 'true' : 'false');
     if (!canVib) {
       vibBtn.disabled = true; vibBtn.setAttribute('aria-checked', 'false');
       vibLbl.textContent = 'Vibration not supported on this browser';
@@ -1117,9 +1063,7 @@ body.focus .stage:not(.finished) { flex: 0 0 auto; margin-top: 2vh; }
       vibLbl.textContent = 'Vibration';
     }
   }
-  function setUnder(v) { S.under = v === 'r' ? 'r' : 'w'; save(); applyUnder(); scheduleFit(); }
-  underW.addEventListener('change', function () { if (underW.checked) setUnder('w'); });
-  underR.addEventListener('change', function () { if (underR.checked) setUnder('r'); });
+  essBtn.addEventListener('click', function () { S.ess = !S.ess; save(); renderSwitches(); buildPhrase(); scheduleFit(); });
   remindBtn.addEventListener('click', function () {
     S.remind = !S.remind; save(); renderSwitches();
     if (!S.remind) hideReminder(false);
